@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#startButton,
+#closeButton {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: #ff5a36;
+  color: #fff;
+  cursor: pointer;
+}
+
+#videoUrl {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 12px;
+  background: #1b1b1b;
+  color: #fff;
+}
+
+.camera-wrap {
+  position: relative;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+#cameraFeed,
+#overlayCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#overlayCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#statusText {
+  margin: 12px 0 0;
+  color: #b8b8b8;
+}
+
+#videoOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+#videoOverlay.hidden {
+  display: none;
+}
+
+#interruptionVideo {
+  width: min(900px, 100%);
+  max-height: 80vh;
+  background: #000;
+}
+
+@media (max-width: 700px) {
+  .toolbar {
+    flex-direction: column;
+  }
+}
